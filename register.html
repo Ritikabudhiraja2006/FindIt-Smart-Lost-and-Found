@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | FindIt</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(circle at 10% 10%, #e5e8ff, transparent 35%),
+                radial-gradient(circle at 90% 90%, #e9e5ff, transparent 35%),
+                #f7f8ff;
+        }
+
+        .register-section {
+            min-height: 100vh;
+            padding: 35px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 25px 75px rgba(48, 54, 120, 0.13);
+        }
+
+        /* LEFT PANEL */
+
+        .visual-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 42px;
+            color: white;
+            background: linear-gradient(145deg, #263fae 0%, #5548ca 55%, #8068e8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .visual-panel::before,
+        .visual-panel::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            pointer-events: none;
+        }
+
+        .visual-panel::before {
+            width: 360px;
+            height: 360px;
+            right: -170px;
+            top: -150px;
+        }
+
+        .visual-panel::after {
+            width: 280px;
+            height: 280px;
+            left: -130px;
+            bottom: -120px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand i {
+            font-size: 29px;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+            margin: 35px 0;
+        }
+
+        .welcome-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 11px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .visual-content h1 {
+            font-size: 39px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .visual-content h1 span {
+            color: #d9d3ff;
+        }
+
+        .visual-content p {
+            color: rgba(255,255,255,0.83);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 390px;
+        }
+
+        /* ILLUSTRATION AREA */
+
+        .illustration-area {
+            height: 220px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .main-illustration {
+            width: 165px;
+            height: 165px;
+            border-radius: 35px;
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(20,20,70,0.12);
+        }
+
+        .main-illustration i {
+            font-size: 83px;
+            color: white;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            color: #30365b;
+            padding: 12px 15px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(25,25,70,0.15);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .floating-card i {
+            font-size: 22px;
+            color: #6656d9;
+        }
+
+        .lost-card {
+            left: 0;
+            top: 35px;
+        }
+
+        .found-card {
+            right: 0;
+            bottom: 30px;
+        }
+
+        .visual-footer {
+            position: relative;
+            z-index: 2;
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+        }
+
+        /* RIGHT PANEL */
+
+        .form-panel {
+            padding: 42px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-top {
+            margin-bottom: 27px;
+        }
+
+        .form-top .small-label {
+            color: #6656d9;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-top h2 {
+            color: #222b4d;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .form-top p {
+            color: #858b9e;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .form-label {
+            color: #343b55;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-group-custom {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9399ad;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .form-control {
+            height: 49px;
+            border: 1px solid #e5e7f0;
+            border-radius: 10px !important;
+            padding: 12px 15px 12px 43px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #30364d;
+            background: #fafbff;
+            transition: all 0.25s ease;
+        }
+
+        .form-control::placeholder {
+            color: #a4a9b8;
+        }
+
+        .form-control:hover {
+            border-color: #bdb8ee;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            border-color: #6656d9;
+            box-shadow: 0 0 0 3px rgba(102,86,217,0.11);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .form-control {
+            padding-right: 65px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #6656d9;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .register-btn {
+            width: 100%;
+            height: 51px;
+            border: none;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(100deg, #3449c5, #7060dc);
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+            box-shadow: 0 8px 20px rgba(74,72,195,0.2);
+            transition: all 0.25s ease;
+        }
+
+        .register-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(74,72,195,0.28);
+        }
+
+        .login-text {
+            color: #858b9e;
+            font-size: 12px;
+        }
+
+        .login-link {
+            color: #5146bd;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 17px;
+            font-size: 11px;
+            color: #858b9e;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #5146bd;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .register-container {
+                max-width: 620px;
+                grid-template-columns: 1fr;
+            }
+
+            .visual-panel {
+                padding: 30px;
+            }
+
+            .visual-content {
+                margin: 25px 0 0;
+            }
+
+            .visual-content h1 {
+                font-size: 30px;
+            }
+
+            .illustration-area {
+                height: 165px;
+                margin: 10px 0;
+            }
+
+            .main-illustration {
+                width: 120px;
+                height: 120px;
+            }
+
+            .main-illustration i {
+                font-size: 60px;
+            }
+
+            .visual-footer {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-section {
+                padding: 12px;
+            }
+
+            .visual-panel {
+                padding: 24px;
+            }
+
+            .visual-content h1 {
+                font-size: 26px;
+            }
+
+            .visual-content p {
+                font-size: 12px;
+            }
+
+            .illustration-area {
+                height: 135px;
+            }
+
+            .floating-card {
+                padding: 9px;
+                font-size: 9px;
+            }
+
+            .floating-card i {
+                font-size: 17px;
+            }
+
+            .form-panel {
+                padding: 28px 22px;
+            }
+
+            .form-top h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <!-- LEFT BRANDING PANEL -->
+
+            <div class="visual-panel">
+
+                <a href="index.html" class="brand">
+                    <i class="bi bi-search"></i>
+                    FindIt
+                </a>
+
+                <div class="visual-content">
+
+                    <div class="welcome-tag">
+                        <i class="bi bi-stars"></i>
+                        Welcome to FindIt
+                    </div>
+
+                    <h1>
+                        Find What's Lost.
+                        <br>
+                        <span>Return What's Found.</span>
+                    </h1>
+
+                    <p>
+                        A smarter way to reconnect people with their
+                        belongings. Join our community and help make
+                        every lost item find its way home.
+                    </p>
+
+                    <div class="illustration-area">
+
+                        <div class="main-illustration">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div class="floating-card lost-card">
+                            <i class="bi bi-search"></i>
+                            <span>Lost Items</span>
+                        </div>
+
+                        <div class="floating-card found-card">
+                            <i class="bi bi-check-circle"></i>
+                            <span>Found Items</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="visual-footer">
+                    <i class="bi bi-heart-fill me-1"></i>
+                    Helping belongings find their way home.
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT REGISTRATION PANEL -->
+
+            <div class="form-panel">
+
+                <div class="form-top">
+
+                    <div class="small-label">
+                        Get Started
+                    </div>
+
+                    <h2>Create Your Account</h2>
+
+                    <p>
+                        Create your account and become part of a
+                        community that helps lost belongings find
+                        their way home.
+                    </p>
+
+                </div>
+
+
+                <!-- REGISTRATION FORM -->
+
+                <form id="registerForm">
+
+                    <!-- Full Name -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="name">
+                            Full Name
+                        </label>
+
+                        <div class="input-group-custom">
+
+                            <i class="bi bi-person input-icon"></i>
+
+                            <input type="text"
+                                class="form-control"
+                                id="name"
+                                placeholder="Enter your full name"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-group-custom">
+
+                            <i class="bi bi-envelope input-icon"></i>
+
+                            <input type="email"
+                                class="form-control"
+                                id="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="password">
+                            Password
+                        </label>
+
+                        <div class="input-group-custom password-wrapper">
+
+                            <i class="bi bi-lock input-icon"></i>
+
+                            <input type="password"
+                                class="form-control"
+                                id="password"
+                                placeholder="Create a password"
+                                minlength="6"
+                                required>
+
+                            <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('password', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-group-custom password-wrapper">
+
+                            <i class="bi bi-shield-lock input-icon"></i>
+
+                            <input type="password"
+                                class="form-control"
+                                id="confirmPassword"
+                                placeholder="Re-enter your password"
+                                minlength="6"
+                                required>
+
+                            <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('confirmPassword', this)">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CREATE ACCOUNT BUTTON -->
+
+                    <button type="submit" class="register-btn">
+                        Create Account
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN -->
+
+                <p class="text-center mt-4 mb-0 login-text">
+
+                    Already have an account?
+
+                    <a href="login.html" class="login-link">
+                        Login
+                    </a>
+
+                </p>
+
+
+                <!-- BACK TO HOME -->
+
+                <div class="text-center">
+
+                    <a href="index.html" class="back-link">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+
+        // Show / Hide Password
+
+        function togglePassword(inputId, button) {
+
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                input.type = "password";
+                button.textContent = "Show";
+
+            }
+
+        }
+
+
+        // Registration Form
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+
+                const email = document.getElementById("email").value.trim();
+
+                const password = document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+
+                // Check password
+
+                if (password !== confirmPassword) {
+
+                    alert("Passwords do not match!");
+                    return;
+
+                }
+
+
+                // Register user
+
+                const result = FindItAuth.register(
+                    name,
+                    email,
+                    password
+                );
+
+
+                if (result.success) {
+
+                    window.location.href = "index.html";
+
+                } else {
+
+                    alert(result.message);
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

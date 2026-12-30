@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FindIt - Smart Lost & Found</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 15% 15%, #dfe5ff 0, transparent 30%),
+                radial-gradient(circle at 85% 85%, #e6ddff 0, transparent 32%),
+                #f6f7ff;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 490px;
+        }
+
+        /* BRAND HEADER */
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #303eaa;
+            font-size: 31px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .brand-logo i {
+            color: #6656d9;
+            font-size: 32px;
+        }
+
+        .brand-tagline {
+            color: #858ba2;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            width: 100%;
+            background: #ffffff;
+            padding: 42px 43px 35px;
+            border-radius: 23px;
+            border: 1px solid rgba(225, 227, 244, 0.8);
+            box-shadow: 0 18px 55px rgba(45, 52, 110, 0.11);
+        }
+
+        .welcome-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 19px;
+            color: #6656d9;
+            background: linear-gradient(135deg, #efedff, #e5e8ff);
+        }
+
+        .welcome-icon i {
+            font-size: 29px;
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-heading h2 {
+            color: #202747;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .login-heading p {
+            color: #858b9e;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* FORM */
+
+        .form-label {
+            color: #30364d;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9298ad;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .form-control {
+            height: 51px;
+            padding: 12px 15px 12px 44px;
+            border: 1px solid #e4e6ef;
+            border-radius: 10px;
+            background: #fafbff;
+            color: #30364d;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            transition: 0.25s ease;
+        }
+
+        .form-control::placeholder {
+            color: #a5aabb;
+        }
+
+        .form-control:hover {
+            border-color: #bcb8e9;
+        }
+
+        .form-control:focus {
+            background: #ffffff;
+            border-color: #6656d9;
+            box-shadow: 0 0 0 3px rgba(102, 86, 217, 0.11);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .form-control {
+            padding-right: 70px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #6656d9;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        .toggle-password:hover {
+            color: #3449c5;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 14px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #3449c5, #6656d9);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(74, 72, 195, 0.19);
+            transition: all 0.25s ease;
+        }
+
+        .login-btn:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(74, 72, 195, 0.26);
+        }
+
+        /* ACCOUNT LINKS */
+
+        .register-text {
+            color: #858b9e;
+            font-size: 12px;
+        }
+
+        .register-link {
+            color: #5146bd;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 21px;
+            color: #858b9e;
+            font-size: 11px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-home:hover {
+            color: #5146bd;
+        }
+
+        /* BOTTOM BRAND MESSAGE */
+
+        .bottom-message {
+            text-align: center;
+            margin-top: 23px;
+            color: #858ba2;
+            font-size: 11px;
+        }
+
+        .bottom-message i {
+            color: #6656d9;
+            margin-right: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .login-card {
+                padding: 32px 23px 28px;
+                border-radius: 19px;
+            }
+
+            .login-heading h2 {
+                font-size: 24px;
+            }
+
+            .brand-logo {
+                font-size: 27px;
+            }
+
+        }
+        /* Hide the browser's default password reveal icon */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Keep only our custom Show/Hide button */
+.password-wrapper input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <!-- BRAND -->
+
+        <header class="brand-header">
+
+            <a href="index.html" class="brand-logo">
+                <i class="bi bi-search"></i>
+                FindIt
+            </a>
+
+            <div class="brand-tagline">
+                SMART LOST & FOUND PLATFORM
+            </div>
+
+        </header>
+
+
+        <!-- LOGIN CARD -->
+
+        <section class="login-card">
+
+            <!-- WELCOME ICON -->
+
+            <div class="welcome-icon">
+                <i class="bi bi-person-check"></i>
+            </div>
+
+
+            <!-- HEADING -->
+
+            <div class="login-heading">
+
+                <h2>Welcome Back!</h2>
+
+                <p>
+                    Log in to your account and continue helping
+                    lost belongings find their way home.
+                </p>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <!-- EMAIL -->
+
+                <div class="mb-4">
+
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-envelope input-icon"></i>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            placeholder="Enter your email address"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="mb-3">
+
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper password-wrapper">
+
+                        <i class="bi bi-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            placeholder="Enter your password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                            aria-pressed="false">
+
+                            <span id="toggleText">Show</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit" class="login-btn">
+
+                    Login to FindIt
+
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER LINK -->
+
+            <p class="text-center mt-4 mb-0 register-text">
+
+                Don't have an account?
+
+                <a href="register.html" class="register-link">
+                    Create Account
+                </a>
+
+            </p>
+
+
+            <!-- BACK TO HOME -->
+
+            <div class="text-center">
+
+                <a href="index.html" class="back-home">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Home
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM MESSAGE -->
+
+        <div class="bottom-message">
+
+            <i class="bi bi-heart-fill"></i>
+            Helping lost belongings find their way home.
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+
+        // Show / Hide Password
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        const passwordInput = document.getElementById("password");
+
+        const toggleText = document.getElementById("toggleText");
+
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                toggleText.textContent = "Hide";
+
+                togglePassword.setAttribute("aria-label", "Hide password");
+
+                togglePassword.setAttribute("aria-pressed", "true");
+
+            } else {
+
+                passwordInput.type = "password";
+
+                toggleText.textContent = "Show";
+
+                togglePassword.setAttribute("aria-label", "Show password");
+
+                togglePassword.setAttribute("aria-pressed", "false");
+
+            }
+
+        });
+
+
+        // Login Form Functionality
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const email = document.getElementById("email").value.trim();
+
+                const password = document.getElementById("password").value;
+
+
+                const result = FindItAuth.login(email, password);
+
+
+                if (result.success) {
+
+                    window.location.href = "index.html";
+
+                } else {
+
+                    alert(result.message);
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

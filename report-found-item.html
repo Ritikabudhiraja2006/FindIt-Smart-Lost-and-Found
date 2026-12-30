@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Found Item | FindIt</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f8fc;
+            color: #20243a;
+        }
+
+        /* Page Header */
+
+        .report-header {
+            background: linear-gradient(135deg, #f0edff, #ffffff);
+            padding: 55px 0 35px;
+            border-bottom: 1px solid #eeeeF5;
+        }
+
+        .report-header h2 {
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .report-header p {
+            color: #73778a;
+            font-size: 14px;
+        }
+
+        /* Form Section */
+
+        .report-section {
+            padding: 45px 0 70px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            border: 1px solid #eeeeF5;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(32, 36, 58, 0.06);
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #303448;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dedfea;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #6656d9;
+            box-shadow: 0 0 0 3px rgba(102, 86, 217, 0.12);
+        }
+
+        textarea.form-control {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        /* Form Icon */
+
+        .report-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0edff;
+            color: #6656d9;
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        /* Information Box */
+
+        .info-box {
+            background: #f5f3ff;
+            border: 1px solid #e7e2ff;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 12px;
+            color: #62677a;
+            line-height: 1.7;
+        }
+
+        /* Buttons */
+
+        .submit-btn {
+            background: #6656d9;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background: #5141bd;
+            color: white;
+        }
+
+        .cancel-btn {
+            border: 1px solid #dedfea;
+            color: #62677a;
+            border-radius: 9px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .cancel-btn:hover {
+            background: #f7f7fc;
+            color: #20243a;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 576px) {
+
+            .report-header {
+                padding: 35px 0 25px;
+            }
+
+            .report-header h2 {
+                font-size: 26px;
+            }
+
+            .report-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================
+         NAVBAR
+    =============================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold"
+               href="index.html"
+               style="color:#6656d9;">
+
+                <i class="bi bi-search"></i> FindIt
+
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="lost-items.html">Lost Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="found-items.html">Found Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-logout>Logout</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==============================
+         PAGE HEADER
+    =============================== -->
+
+    <section class="report-header">
+
+        <div class="container">
+
+            <h2>
+                <i class="bi bi-box-seam text-primary"></i>
+                Report a Found Item
+            </h2>
+
+            <p class="mb-0">
+                Found something on campus? Help it find its way back to its owner.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         FOUND ITEM FORM
+    =============================== -->
+
+    <section class="report-section">
+
+        <div class="container">
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-9">
+
+                    <div class="report-card">
+
+                        <!-- Form Heading -->
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="report-icon">
+                                <i class="bi bi-file-earmark-check"></i>
+                            </div>
+
+                            <div>
+
+                                <h5 class="fw-bold mb-1">
+                                    Found Item Information
+                                </h5>
+
+                                <p class="text-muted small mb-0">
+                                    Enter the details of the item you found on campus.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Information Note -->
+
+                        <div class="info-box mb-4">
+
+                            <i class="bi bi-info-circle me-2"></i>
+
+                            Provide clear and accurate details about the item
+                            and where it was found to help its rightful owner
+                            identify it.
+
+                        </div>
+
+
+                        <form id="foundItemForm">
+
+                            <!-- ITEM DETAILS -->
+
+                            <h6 class="section-heading">
+                                Item Details
+                            </h6>
+
+                            <div class="row g-3">
+
+
+                                <!-- Item Name -->
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Item Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="itemName"
+                                        placeholder="e.g. Blue Water Bottle"
+                                        required>
+
+                                </div>
+
+
+                                <!-- Category -->
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Category *
+                                    </label>
+
+                                    <select
+                                        class="form-select"
+                                        id="itemCategory"
+                                        required>
+
+                                        <option value="">
+                                            Select Category
+                                        </option>
+
+                                        <option>Electronics</option>
+                                        <option>Accessories</option>
+                                        <option>Documents</option>
+                                        <option>Bags</option>
+                                        <option>Clothing</option>
+                                        <option>Books</option>
+                                        <option>Other</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Description -->
+
+                                <div class="col-12">
+
+                                    <label class="form-label">
+                                        Item Description *
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="itemDescription"
+                                        placeholder="Mention its colour, brand, size, appearance and other identifying features..."
+                                        required></textarea>
+
+                                </div>
+
+
+                                <!-- Item Condition -->
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Item Condition *
+                                    </label>
+
+                                    <select
+                                        class="form-select"
+                                        id="itemCondition"
+                                        required>
+
+                                        <option value="">
+                                            Select Condition
+                                        </option>
+
+                                        <option>Like New</option>
+                                        <option>Good</option>
+                                        <option>Used</option>
+                                        <option>Damaged</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Item Image -->
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Item Image URL (Optional)
+                                    </label>
+
+                                    <input
+                                        type="url"
+                                        class="form-control"
+                                        id="itemImage"
+                                        placeholder="Paste an image URL">
+
+                                    <small class="text-muted">
+                                        Add an image to help identify the item.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <hr class="my-4">
+
+
+                            <!-- FINDING DETAILS -->
+
+                            <h6 class="section-heading">
+                                Finding Details
+                            </h6>
+
+                            <div class="row g-3">
+
+
+                                <!-- Found Location -->
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Where Did You Find It? *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="itemLocation"
+                                        placeholder="e.g. College Library"
+                                        required>
+
+                                </div>
+
+
+                                <!-- Date Found -->
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Date Found *
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        class="form-control"
+                                        id="itemDate"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <hr class="my-4">
+
+
+                            <!-- SUBMISSION NOTE -->
+
+                            <div class="info-box mb-4">
+
+                                <i class="bi bi-heart-handshake me-2"></i>
+
+                                Your report will help the college identify
+                                and reunite the item with its rightful owner.
+
+                            </div>
+
+
+                            <!-- FORM BUTTONS -->
+
+                            <div class="d-flex flex-wrap gap-3">
+
+                                <button
+                                    type="submit"
+                                    class="submit-btn">
+
+                                    <i class="bi bi-send me-2"></i>
+                                    Submit Found Item
+
+                                </button>
+
+                                <a
+                                    href="index.html"
+                                    class="cancel-btn">
+
+                                    Cancel
+
+                                </a>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="text-center py-4">
+
+        <p class="text-muted mb-0 small">
+
+            © <span class="current-year"></span> FindIt.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+
+    <!-- ==============================
+         JAVASCRIPT FILES
+    =============================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/storage.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+
+    <!-- ==============================
+         FORM FUNCTIONALITY
+    =============================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("foundItemForm");
+
+            const dateInput = document.getElementById("itemDate");
+
+
+            // Prevent selecting a future date
+
+            dateInput.max = new Date().toISOString().split("T")[0];
+
+
+            // Submit Found Item Form
+
+            form.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+
+                // Collect found item information
+
+                const itemData = {
+
+                    name: document.getElementById("itemName").value.trim(),
+
+                    category: document.getElementById("itemCategory").value,
+
+                    description: document.getElementById("itemDescription").value.trim(),
+
+                    type: "found",
+
+                    location: document.getElementById("itemLocation").value.trim(),
+
+                    date: dateInput.value,
+
+                    image: document.getElementById("itemImage").value.trim(),
+
+                    condition: document.getElementById("itemCondition").value,
+
+                    verificationStatus: "Pending Verification"
+
+                };
+
+
+                // Save found item using existing item management system
+
+                const savedItem = FindItItems.createItem(itemData);
+
+
+                if (savedItem) {
+
+                    alert("Found item submitted successfully!");
+
+                    window.location.href = "found-items.html";
+
+                } else {
+
+                    alert("Something went wrong. Please try again.");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

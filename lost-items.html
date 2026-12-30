@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Lost Items | FindIt</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f8fc;
+            color: #20243a;
+        }
+
+        /* Page Header */
+
+        .page-header {
+            padding: 45px 0 30px;
+            background: linear-gradient(
+                135deg,
+                #f0edff,
+                #ffffff
+            );
+            border-bottom: 1px solid #eeeeF5;
+        }
+
+        .page-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #73778a;
+            font-size: 14px;
+        }
+
+        /* Search Area */
+
+        .search-panel {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #eeeeF5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            margin-top: 30px;
+        }
+
+        .search-panel .form-control,
+        .search-panel .form-select {
+            min-height: 48px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #6656d9;
+            box-shadow: 0 0 0 3px rgba(102,86,217,.12);
+        }
+
+        /* Item Cards */
+
+        .items-section {
+            padding: 35px 0 65px;
+        }
+
+        .item-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #eeeeF5;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(32,36,58,.05);
+            transition: .3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(32,36,58,.12);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #eeecfa;
+        }
+
+        .item-content {
+            padding: 20px;
+        }
+
+        .item-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #f0edff;
+            color: #6656d9;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .item-content h5 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 13px 0 8px;
+        }
+
+        .item-description {
+            font-size: 12px;
+            color: #777b8c;
+            line-height: 1.7;
+            min-height: 42px;
+        }
+
+        .item-meta {
+            font-size: 12px;
+            color: #73778a;
+            margin-top: 12px;
+        }
+
+        .item-meta i {
+            color: #6656d9;
+            margin-right: 7px;
+        }
+
+        .lost-badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 5px 11px;
+            background: #fff0f0;
+            color: #d64545;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .details-btn {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 11px;
+            background: #6656d9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .details-btn:hover {
+            background: #5141bd;
+            color: white;
+        }
+
+        /* Details Popup */
+
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-item-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .detail-body {
+            padding: 22px;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 10px;
+            margin: 14px 0;
+            font-size: 13px;
+            color: #62677a;
+        }
+
+        .detail-row i {
+            color: #6656d9;
+            font-size: 16px;
+        }
+
+        .contact-box {
+            padding: 15px;
+            background: #f7f5ff;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 55px 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 45px;
+            color: #aaa3df;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 576px) {
+
+            .page-header h2 {
+                font-size: 26px;
+            }
+
+            .item-image {
+                height: 190px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <!-- Navbar -->
+
+     <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand logo" href="index.html">
+                <i class="bi bi-search-heart"></i> FindIt
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="lost-items.html">Lost Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="found-items.html">Found Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#how-it-works">How It Works</a>
+                    </li>
+                </ul>
+
+        <div class="nav-buttons">
+
+    <!-- Show only when user is logged out -->
+    <div id="guestNav" class="d-flex align-items-center gap-2">
+
+        <a href="login.html" class="btn login-btn">
+            Login
+        </a>
+
+        <a href="register.html" class="btn signup-btn">
+            Get Started
+        </a>
+
+    </div>
+
+    <!-- Show only when user is logged in -->
+    <div class="dropdown" id="profileMenu" style="display: none;">
+
+        <button class="profile-button dropdown-toggle"
+                type="button"
+                id="profileDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+
+            <span class="profile-avatar" id="profileInitial">U</span>
+            <span id="profileName">My Account</span>
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+
+            <li>
+                <a class="dropdown-item" href="dashboard.html">
+                    <i class="bi bi-grid"></i> My Dashboard
+                </a>
+            </li>
+         <!-- Report lost item -->
+            <li>
+                <a class="dropdown-item" href="report-items.html?type=lost">
+                    <i class="bi bi-plus-circle"></i> Report Lost Item
+                </a>
+            </li>
+             <!-- Report found item -->
+            <li>
+                <a class="dropdown-item" href="report-found-item.html">
+                    <i class="bi bi-box-seam"></i> Report Found Item
+                </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
+                <a class="dropdown-item logout-item"
+                   href="#" data-logout>
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Page Header -->
+
+    <section class="page-header">
+
+        <div class="container">
+
+            <h2>Lost Items</h2>
+
+            <p>
+            A little help make a big difference in finding what's Lost. Explore reported belongings and help reconnect them with their owners
+            </p>
+
+            <div class="search-panel">
+
+                <div class="row g-3">
+
+                    <div class="col-md-8">
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                class="form-control"
+                                placeholder="Search item or location...">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <select
+                            id="categoryFilter"
+                            class="form-select">
+
+                            <option value="all">
+                                All Categories
+                            </option>
+
+                            <option value="Accessories">
+                                Accessories
+                            </option>
+
+                            <option value="Electronics">
+                                Electronics
+                            </option>
+
+                            <option value="Documents">
+                                Documents
+                            </option>
+
+                            <option value="Bags">
+                                Bags
+                            </option>
+
+                            <option value="Books">
+                                Books
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Lost Items -->
+
+    <section class="items-section">
+
+        <div class="container">
+
+            <div class="d-flex justify-content-between
+                        align-items-center mb-4">
+
+                <h4 class="fw-bold mb-0">
+                    Recently Reported Items
+                </h4>
+
+                <span class="text-muted small"
+                      id="itemCount">
+                </span>
+
+            </div>
+
+            <div class="row g-4"
+                 id="lostItemsContainer">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Details Modal -->
+
+    <div class="modal fade"
+         id="itemDetailsModal"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-lg
+                    modal-dialog-centered">
+
+            <div class="modal-content"
+                 id="modalContent">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="text-center py-4">
+
+        <p class="text-muted mb-0">
+
+            © <span class="current-year"></span>
+            FindIt. All Rights Reserved.
+
+        </p>
+
+    </footer>
+    <script>
+
+        const sampleLostItems = [
+
+            {
+                id: 1,
+                name: "Black Leather Wallet",
+                category: "Accessories",
+
+                image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800",
+
+                description:
+                    "A black leather wallet containing a college ID card and important cards.",
+
+                location: "College Library",
+                date: "28 December 2026",
+
+                features:
+                    "Black leather, three card slots and a small zip compartment.",
+
+                reward: "No reward specified",
+
+                contact:
+                    "If found, please report it through the FindIt Report Item page."
+            },
+
+            {
+                id: 2,
+                name: "Wireless Headphones",
+                category: "Electronics",
+
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+
+                description:
+                    "Black wireless headphones possibly left near the college canteen.",
+
+                location: "College Canteen",
+                date: "27 December 2026",
+
+                features:
+                    "Black over-ear headphones with a padded headband.",
+
+                reward: "No reward specified",
+
+                contact:
+                    "Please report the item through FindIt if you have information."
+            },
+
+            {
+                id: 3,
+                name: "Student Backpack",
+                category: "Bags",
+
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800",
+
+                description:
+                    "A blue student backpack containing notebooks and stationery.",
+
+                location: "Computer Science Block",
+                date: "26 December 2026",
+
+                features:
+                    "Blue backpack with two main compartments and front pocket.",
+
+                reward: "No reward specified",
+
+                contact:
+                    "Please contact the person who reported the item through FindIt."
+            },
+
+            {
+                id: 4,
+                name: "College ID Card",
+                category: "Documents",
+
+                image: "https://images.unsplash.com/photo-1589330694653-ded6df03f754?w=800",
+
+                description:
+                    "A student identity card reported missing near the main entrance.",
+
+                location: "College Main Gate",
+                date: "25 December 2026",
+
+                features:
+                    "Student identity card in a transparent plastic holder.",
+
+                reward: "No reward specified",
+
+                contact:
+                    "Do not share personal ID details publicly. Report information securely."
+            },
+
+            {
+                id: 5,
+                name: "Notebook",
+                category: "Books",
+
+                image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=800",
+
+                description:
+                    "A notebook containing class notes and handwritten study material.",
+
+                location: "College Classroom",
+                date: "24 December 2026",
+
+                features:
+                    "Medium-sized notebook with a dark cover and handwritten notes.",
+
+                reward: "No reward specified",
+
+                contact:
+                    "Please submit information through the FindIt reporting page."
+            },
+
+            {
+                id: 6,
+                name: "Smart Watch",
+                category: "Electronics",
+
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+
+                description:
+                    "A smartwatch reported missing around the college sports area.",
+
+                location: "College Sports Ground",
+                date: "23 December 2026",
+
+                features:
+                    "Black smartwatch with a digital display and dark strap.",
+
+                reward: "No reward specified",
+
+                contact:
+                    "If you have found this item, please submit a report on FindIt."
+            }
+
+        ];
+
+    </script>
+    <script>
+
+        const container =
+            document.getElementById("lostItemsContainer");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+
+        // Display all item cards
+
+        function displayLostItems(items) {
+
+            container.innerHTML = "";
+
+            document.getElementById("itemCount")
+                .textContent = items.length + " items found";
+
+            if (items.length === 0) {
+
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-state">
+
+                            <i class="bi bi-search"></i>
+
+                            <h5 class="mt-3">
+                                No Lost Items Found
+                            </h5>
+
+                            <p class="text-muted">
+                                Try another search or category.
+                            </p>
+
+                        </div>
+                    </div>
+                `;
+
+                return;
+            }
+
+            items.forEach(item => {
+
+                const card = document.createElement("div");
+
+                card.className =
+                    "col-md-6 col-lg-4";
+
+                card.innerHTML = `
+
+                    <div class="item-card">
+
+                        <img
+                            src="${item.image}"
+                            class="item-image"
+                            alt="${item.name}">
+
+                        <div class="item-content">
+
+                            <span class="item-category">
+                                ${item.category}
+                            </span>
+
+                            <h5>${item.name}</h5>
+
+                            <p class="item-description">
+                                ${item.description}
+                            </p>
+
+                            <div class="item-meta">
+
+                                <i class="bi bi-geo-alt"></i>
+                                ${item.location}
+
+                            </div>
+
+                            <div class="item-meta">
+
+                                <i class="bi bi-calendar3"></i>
+                                ${item.date}
+
+                            </div>
+
+                            <span class="lost-badge">
+                                <i class="bi bi-exclamation-circle"></i>
+                                Lost Item
+                            </span>
+
+                            <button
+                                class="details-btn"
+                                onclick="showItemDetails(${item.id})">
+
+                                View Full Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        // Show complete item information
+
+        function showItemDetails(id) {
+
+            const item = sampleLostItems.find(
+                item => item.id === id
+            );
+
+            if (!item) return;
+
+            document.getElementById("modalContent")
+                .innerHTML = `
+
+                <img
+                    src="${item.image}"
+                    class="modal-item-image"
+                    alt="${item.name}">
+
+                <div class="detail-body">
+
+                    <span class="item-category">
+                        ${item.category}
+                    </span>
+
+                    <h4 class="fw-bold mt-3">
+                        ${item.name}
+                    </h4>
+
+                    <span class="lost-badge">
+                        Lost Item
+                    </span>
+
+                    <p class="text-muted mt-3">
+                        ${item.description}
+                    </p>
+
+                    <hr>
+
+                    <h6 class="fw-bold">
+                        Complete Item Information
+                    </h6>
+
+                    <div class="detail-row">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        <span>
+                            <strong>Last seen:</strong>
+                            ${item.location}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <i class="bi bi-calendar3"></i>
+
+                        <span>
+                            <strong>Lost date:</strong>
+                            ${item.date}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <i class="bi bi-card-text"></i>
+
+                        <span>
+                            <strong>Identification:</strong>
+                            ${item.features}
+                        </span>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <i class="bi bi-gift"></i>
+
+                        <span>
+                            <strong>Reward:</strong>
+                            ${item.reward}
+                        </span>
+
+                    </div>
+
+                    <div class="contact-box">
+
+                        <h6 class="fw-bold">
+                            <i class="bi bi-info-circle"></i>
+                            How to help?
+                        </h6>
+
+                        <p class="mb-0">
+                            ${item.contact}
+                        </p>
+
+                    </div>
+
+                    <div class="text-end mt-4">
+
+                        <button
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                            Close
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            const modal = new bootstrap.Modal(
+                document.getElementById("itemDetailsModal")
+            );
+
+            modal.show();
+
+        }
+
+
+        // Search and category filtering
+
+        function filterLostItems() {
+
+            const keyword =
+                searchInput.value.toLowerCase().trim();
+
+            const category =
+                categoryFilter.value;
+
+            const filteredItems =
+                sampleLostItems.filter(item => {
+
+                    const matchesSearch =
+
+                        item.name.toLowerCase()
+                            .includes(keyword) ||
+
+                        item.location.toLowerCase()
+                            .includes(keyword) ||
+
+                        item.description.toLowerCase()
+                            .includes(keyword);
+
+                    const matchesCategory =
+                        category === "all" ||
+                        item.category === category;
+
+                    return matchesSearch &&
+                           matchesCategory;
+
+                });
+
+            displayLostItems(filteredItems);
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            filterLostItems
+        );
+
+        categoryFilter.addEventListener(
+            "change",
+            filterLostItems
+        );
+
+
+        // Show all six items initially
+
+        displayLostItems(sampleLostItems);
+
+
+        // Automatic footer year
+
+        document.querySelectorAll(".current-year")
+            .forEach(element => {
+
+                element.textContent =
+                    new Date().getFullYear();
+
+            });
+
+    </script>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="js/storage.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    
+</body>
+
+</html>

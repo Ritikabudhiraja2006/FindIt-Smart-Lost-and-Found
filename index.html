@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FindIt | Smart Lost & Found</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand logo" href="index.html">
+                <i class="bi bi-search-heart"></i> FindIt
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="lost-items.html">Lost Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="found-items.html">Found Items</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                </ul>
+
+        <div class="nav-buttons">
+
+    <!-- Show only when user is logged out -->
+    <div id="guestNav" class="d-flex align-items-center gap-2">
+
+        <a href="login.html" class="btn login-btn">
+            Login
+        </a>
+
+        <a href="register.html" class="btn signup-btn">
+            Get Started
+        </a>
+
+    </div>
+
+    <!-- Show only when user is logged in -->
+    <div class="dropdown" id="profileMenu" style="display: none;">
+
+        <button class="profile-button dropdown-toggle"
+                type="button"
+                id="profileDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+
+            <span class="profile-avatar" id="profileInitial">U</span>
+            <span id="profileName">My Account</span>
+
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+
+            <li>
+                <a class="dropdown-item" href="dashboard.html">
+                    <i class="bi bi-grid"></i> My Dashboard
+                </a>
+            </li>
+         <!-- Report lost item -->
+            <li>
+                <a class="dropdown-item" href="report-items.html?type=lost">
+                    <i class="bi bi-plus-circle"></i> Report Lost Item
+                </a>
+            </li>
+             <!-- Report found item -->
+            <li>
+                <a class="dropdown-item" href="report-found-item.html">
+                    <i class="bi bi-box-seam"></i> Report Found Item
+                </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
+                <a class="dropdown-item logout-item"
+                   href="#" data-logout>
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <div class="hero-badge">
+                        <i class="bi bi-stars"></i>
+                        A smarter way to find what matters
+                    </div>
+
+                    <h1>
+                        Lost something?
+                        <span>Let's find it together</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Don't let a lost belonging ruin your day.
+                        Report, search and reconnect with your
+                        belongings through one simple platform.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="report-items.html?type=lost"
+                           class="btn primary-btn">
+                            <i class="bi bi-plus-circle"></i>
+                            Report Lost Item
+                        </a>
+
+                        <a href="report-found-item.html"
+                           class="btn secondary-btn">
+                            <i class="bi bi-box-seam"></i>
+                            Report Found Item
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <i class="bi bi-shield-check"></i>
+                        Community-powered. Simple. Helpful.
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="hero-visual">
+                        <div class="visual-icon">
+                            <i class="bi bi-search-heart"></i>
+                        </div>
+
+                        <h3>Every lost item deserves a second chance.</h3>
+
+                        <p>
+                            Together, we can make finding lost belongings easier.
+                        </p>
+
+                        <div class="floating-item item-one">
+                            <i class="bi bi-wallet2"></i>
+                            Wallet
+                        </div>
+
+                        <div class="floating-item item-two">
+                            <i class="bi bi-credit-card-2-front"></i>
+                            ID Card
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+
+        <div class="container">
+
+            <div class="search-box">
+
+                <div class="search-heading">
+                    <h2>Looking for something?</h2>
+                    <p>Search through recently reported belongings.</p>
+                </div>
+
+                <form id="homeSearchForm" class="row g-3">
+
+                    <div class="col-lg-9">
+                        <div class="input-group search-input">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input type="search"
+                                id="homeSearch"
+                                class="form-control"
+                                placeholder="Search wallet, phone, ID card...">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3">
+                        <button type="submit" class="btn search-btn w-100">
+                            Search Items
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>EXPLORE CATEGORIES</span>
+                <h2>What are you looking for?</h2>
+                <p>Find belongings across different categories.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="lost-items.html?category=Electronics"
+                       class="category-card">
+                        <i class="bi bi-phone"></i>
+                        <h5>Electronics</h5>
+                        <p>Phones, laptops & more</p>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="lost-items.html?category=Documents"
+                       class="category-card">
+                        <i class="bi bi-card-text"></i>
+                        <h5>Documents</h5>
+                        <p>ID cards, certificates</p>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="lost-items.html?category=Accessories"
+                       class="category-card">
+                        <i class="bi bi-handbag"></i>
+                        <h5>Accessories</h5>
+                        <p>Bags, wallets & keys</p>
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a href="lost-items.html?category=Others"
+                       class="category-card">
+                        <i class="bi bi-box-seam"></i>
+                        <h5>Others</h5>
+                        <p>Other belongings</p>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>SIMPLE PROCESS</span>
+                <h2>How FindIt works</h2>
+                <p>Recovering your belongings is just three steps away.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <i class="bi bi-pencil-square"></i>
+                        <h4>Report an Item</h4>
+                        <p>Submit details about the item you lost or found.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <i class="bi bi-search"></i>
+                        <h4>Search & Match</h4>
+                        <p>Explore listings and discover possible matches.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <i class="bi bi-heart"></i>
+                        <h4>Get It Back</h4>
+                        <p>Verify ownership and safely recover your item.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <h5 class="footer-heading">About Findlt</h5>
+                    <p>
+                        Helping people reconnect with their lost
+                        belongings, one report at a time.
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <p>Lost Items</p>
+                    <p>Found Items</p>
+                    <p>How It Works</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h5>Account</h5>
+                    <p>Login</p>
+                    <p>Register</p>
+                    <p>Dashboard</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p class="copyright">
+                © 2026 FindIt. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/storage.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
