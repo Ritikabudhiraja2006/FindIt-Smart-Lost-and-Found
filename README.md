@@ -114,7 +114,6 @@ The project can be enhanced further by introducing:
 
 - Backend integration and a centralized database.
 - Secure user authentication.
-- Administrator dashboard for item verification.
 - Real-time notifications.
 - Image upload functionality.
 - Item matching based on descriptions and categories.
@@ -125,7 +124,7 @@ The project can be enhanced further by introducing:
 - This is currently a frontend-based project.
 - User and item information is stored using browser LocalStorage.
 - Data is not automatically shared between different browsers or devices.
-- Actual administrator verification and real-time notifications are not implemented.
+- Real-time notifications are not implemented.
 - Authentication is intended for demonstration purposes, not production security.
 
 👩‍💻 Developed By
