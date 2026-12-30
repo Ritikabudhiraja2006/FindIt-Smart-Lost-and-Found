@@ -137,7 +137,7 @@ GitHub: "@Ritikabudhiraja2006" (https://github.com/Ritikabudhiraja2006)
 
 ---
 
-❤️ Acknowledgement
+Acknowledgement
 
 This project represents an effort to use web development skills to solve a practical, everyday problem.
 
